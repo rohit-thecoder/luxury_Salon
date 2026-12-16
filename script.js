@@ -191,14 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.setAttribute('aria-expanded', open);
   }
   menuToggle.onclick = () => setMenu(!navLinks.classList.contains('open'));
-  document.addEventListener('click', event => {
-    if (navLinks.classList.contains('open') && !menuToggle.contains(event.target)) setMenu(false);
-  });
+  links.forEach(link => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
-      setMenu(false);
-      menuToggle.focus();
-    }
+    if (event.key === 'Escape') setMenu(false);
   });
 
   document.getElementById('bookingForm').addEventListener('submit', (e) => {

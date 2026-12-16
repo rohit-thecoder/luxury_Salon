@@ -261,6 +261,20 @@ section {
   margin-top: 3px;
 }
 
+.brand-subtitle {
+  display: block;
+  margin-top: 5px;
+  font: 500 .69rem/1.2 var(--font-sans);
+  letter-spacing: .1em;
+  color: var(--silk);
+}
+.brand-title { white-space: nowrap; }
+@media (max-width: 380px) {
+  .header .brand { gap: 8px; }
+  .header .brand img { height: 36px; }
+  .header .brand-title small { letter-spacing: .17em; }
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -290,11 +304,11 @@ section {
   transition: width 0.35s var(--ease-couture);
 }
 
-.nav-links a:hover {
+.nav-links a[aria-current], .nav-links a:hover {
   color: var(--gold-bright);
 }
 
-.nav-links a:hover::after {
+.nav-links a[aria-current]::after, .nav-links a:hover::after {
   width: 100%;
 }
 
@@ -326,7 +340,7 @@ section {
   background: var(--ink-light);
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1160px) {
   .nav-links {
     position: fixed;
     top: 0;
@@ -340,9 +354,10 @@ section {
     border-left: 1px solid var(--border-gold);
     transition: right 0.5s var(--ease-couture);
   }
+  .nav-links:not(.open) { visibility: hidden; }
   .nav-links.open { right: 0; }
   .header-cta { display: none; }
-  .menu-toggle { display: flex; }
+  .menu-toggle { display: flex; position: relative; }
 }
 
 /* ==========================================================================
@@ -750,75 +765,87 @@ section {
   .ritual-preview { aspect-ratio: 16 / 10; }
 }
 
-/* ---------- LOOKBOOK PORTFOLIO (ALL 26 IMAGES: luxurysalon1 - luxurysalon26) ---------- */
-.lookbook-section {
-  background: var(--obsidian);
-  color: var(--ink-light);
-}
-
-.lookbook-top {
+/* ---------- STUDIO LOOKBOOK ---------- */
+.lookbook-top, .lookbook-filters, .gallery-bottom {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lookbook-top {
   justify-content: space-between;
   align-items: flex-end;
-  flex-wrap: wrap;
   gap: 24px;
-  margin-bottom: 3.5rem;
+  margin-bottom: 32px;
 }
-
-.lookbook-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.lookbook-filters { gap: 6px; }
+.lookbook-filters button, #galleryMore {
+  font-size: .72rem;
+  letter-spacing: .1em;
+  padding: 11px 18px;
+  border: 1px solid var(--border-gold);
+  border-radius: 40px;
+  transition: background .25s, color .25s;
 }
-
-
-
-
-
-.masonry-gallery {
-  columns: 4 270px;
-  column-gap: 18px;
+.lookbook-filters button[aria-pressed="true"], .lookbook-filters button:hover, #galleryMore:hover {
+  color: var(--obsidian);
+  background: var(--gold-bright);
 }
-
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 18px);
+}
 .gallery-tile {
-  break-inside: avoid;
-  margin-bottom: 18px;
   position: relative;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--charcoal);
+  border-radius: 5px;
+  background: linear-gradient(130deg, #211d19, #30271e);
   cursor: zoom-in;
 }
-
+.gallery-tile.featured {
+  grid-area: span 2 / span 2;
+  aspect-ratio: auto;
+}
 .gallery-tile img {
-  width: 100%;
-  transition: transform 0.85s var(--ease-couture);
-}
-
-.gallery-tile:hover img {
-  transform: scale(1.06);
-}
-
-.gallery-tile-meta {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(11, 10, 9, 0.85) 100%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 19%;
+  transition: transform .8s var(--ease-couture);
+}
+.gallery-tile::after {
+  content: '↗';
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 38px;
+  line-height: 38px;
+  text-align: center;
+  background: var(--silk);
+  color: var(--obsidian);
+  border-radius: 50%;
   opacity: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 18px;
-  transition: opacity 0.4s var(--ease-couture);
+  transition: opacity .3s;
 }
-
-.gallery-tile:hover .gallery-tile-meta {
-  opacity: 1;
-}
-
-.gallery-tile-meta span {
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+.gallery-tile:is(:hover,:focus-visible) img { transform: scale(1.045); }
+.gallery-tile:is(:hover,:focus-visible)::after { opacity: 1; }
+.gallery-bottom {
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 32px;
   color: var(--gold-bright);
+}
+#galleryCount { font-size: .78rem; letter-spacing: .12em; }
+#galleryMore { padding-inline: 28px; }
+@media (max-width: 760px) {
+  .lookbook-section { padding-top: 114px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-tile.featured { grid-row: span 1; aspect-ratio: 1; }
+  .lookbook-filters button { padding: 10px 2.6vw; letter-spacing: .04em; }
 }
 
 /* ---------- ACADEMY (BESPOKE CERTIFICATION PROGRAMS) ---------- */
@@ -1229,49 +1256,48 @@ section {
 }
 
 /* ---------- LIGHTBOX ---------- */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(7, 6, 6, 0.96);
+html:has(.lightbox[open]) { overflow: hidden; }
+.lightbox[open] {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4vw;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s var(--ease-couture);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: rgba(7, 6, 6, .96);
+  color: var(--silk);
 }
-
-.lightbox.open {
-  opacity: 1;
-  visibility: visible;
-}
-
 .lightbox img {
-  max-width: 90vw;
-  max-height: 82vh;
+  width: auto;
+  max-width: 94vw;
+  max-height: 73dvh;
   object-fit: contain;
-  border: 1px solid var(--border-gold);
 }
-
 .lightbox-title {
   margin-top: 16px;
-  font-size: 0.72rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  padding-inline: 5vw;
+  text-align: center;
+  font-size: .82rem;
+  letter-spacing: .08em;
   color: var(--gold-bright);
 }
-
-.lightbox-close {
+.lightbox button {
   position: absolute;
-  top: 26px;
-  right: 34px;
-  font-size: 2.2rem;
-  color: var(--ink-light);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #100d09aa;
+  border: 1px solid var(--border-gold);
+  font-size: 1.8rem;
   line-height: 1;
 }
+.lightbox-close { right: 4vw; top: 2vh; }
+.photo-arrow { top: calc(50% - 22px); }
+#photoPrev { left: 3vw; }
+#photoNext { right: 3vw; }
 
 /* ---------- FLOATING CONCIERGE BAR ---------- */
 .float-dock {

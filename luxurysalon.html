@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://luxurysalonacademy.in/images/luxurysalonfront.jpg">
 
 <!-- Favicon & Apple Touch Icon -->
-<link rel="icon" type="image/png" href="images/luxurysalonlogo.png">
+<link rel="icon" type="image/webp" href="images/previews/luxurysalonlogo.webp">
 <link rel="apple-touch-icon" href="images/luxurysalonlogo.png">
 
 <!-- Editorial Couture Typography: Cinzel + Cormorant Garamond + Manrope -->
@@ -160,10 +160,11 @@
 <header class="header" id="header">
   <div class="container header-inner">
     <a href="#home" class="brand">
-      <img data-asset="luxurysalonlogo" src="images/luxurysalonlogo.png" alt="Luxury Salon &amp; Makeup Academy">
+      <img src="images/previews/luxurysalonlogo.webp" alt="Luxury Salon &amp; Makeup Academy">
       <div class="brand-title">
         LUXURY
         <small>SALON &amp; MAKEUP ACADEMY</small>
+        <span class="brand-subtitle">(Unisex Family Salon)</span>
       </div>
     </a>
 
@@ -178,7 +179,7 @@
 
     <a href="#concierge" class="header-cta">Book Now</a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -192,7 +193,7 @@
       <!-- SLIDE 1: MAIN BANNER (luxurysalonfront) -->
       <div class="swiper-slide hero-slide">
         <div class="hero-slide-bg">
-          <img data-asset="luxurysalonfront" src="images/luxurysalonfront.jpg" alt="Luxury Salon Flagship">
+          <img fetchpriority="high" src="images/previews/luxurysalonfront.webp" alt="Luxury Salon Flagship">
         </div>
         <div class="hero-slide-vignette"></div>
         <div class="container">
@@ -211,7 +212,7 @@
       <!-- SLIDE 2: BRIDAL ARTISTRY (luxurysalon1) -->
       <div class="swiper-slide hero-slide">
         <div class="hero-slide-bg">
-          <img data-asset="luxurysalon27" src="images/luxurysalon27.jpeg" alt="Bridal Artistry">
+          <img fetchpriority="low" src="images/previews/luxurysalon27.webp" alt="Bridal Artistry">
         </div>
         <div class="hero-slide-vignette"></div>
         <div class="container">
@@ -230,7 +231,7 @@
       <!-- SLIDE 3: HAIR & SKIN COUTURE (luxurysalon2) -->
       <div class="swiper-slide hero-slide">
         <div class="hero-slide-bg">
-          <img data-asset="luxurysalonfront2" src="images/luxurysalonfront2.jpeg" alt="Hair Couture & Spa">
+          <img fetchpriority="low" src="images/previews/luxurysalonfront2.webp" alt="Hair Couture & Spa">
         </div>
         <div class="hero-slide-vignette"></div>
         <div class="container">
@@ -293,14 +294,14 @@
   <div class="container atelier-grid">
     <div class="atelier-collage">
       <div class="frame-tall">
-        <img data-asset="luxurysalon4" src="images/luxurysalon4.jpg" alt="Luxury Salon Studio">
+        <img loading="lazy" src="images/previews/luxurysalon4.webp" alt="Luxury Salon Studio">
       </div>
       <div class="frame-stack">
         <div class="frame-square">
-          <img data-asset="luxurysalon5" src="images/luxurysalon5.jpg" alt="Bridal Styling">
+          <img loading="lazy" src="images/previews/luxurysalon5.webp" alt="Bridal Styling">
         </div>
         <div class="frame-square">
-          <img data-asset="luxurysalon6" src="images/luxurysalon6.jpg" alt="Beauty Artistry">
+          <img loading="lazy" src="images/previews/luxurysalon6.webp" alt="Beauty Artistry">
         </div>
       </div>
     </div>
@@ -367,7 +368,7 @@
       </div>
 
       <div class="ritual-preview">
-        <img id="ritualPreviewImg" data-asset="luxurysalon7" src="images/luxurysalon7.jpg" alt="Signature Ritual">
+        <img id="ritualPreviewImg" loading="lazy" src="images/previews/luxurysalon6.webp" alt="Signature Ritual">
         <div class="ritual-preview-caption">
           <span id="ritualPreviewTitle" style="font-family:var(--font-serif); font-size:1.35rem;">Bridal &amp; Party Makeup</span>
           <a href="#pricing" style="font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-bright);">Rate Card →</a>
@@ -387,142 +388,117 @@
         <h2 class="title-serif">Studio <em>Lookbook</em></h2>
       </div>
 
-      <!-- <div class="lookbook-filters" id="lookbookFilters">
-        <button class="filter-pill active" data-filter="all">All</button>
-        <button class="filter-pill" data-filter="bridal">Bridal</button>
-        <button class="filter-pill" data-filter="hair">Hair</button>
-        <button class="filter-pill" data-filter="studio">Studio &amp; Academy</button>
+      <div class="lookbook-filters" role="group" aria-label="Filter photos">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="makeup" aria-pressed="false">Makeup</button>
+        <button data-filter="hair" aria-pressed="false">Hair</button>
+        <button data-filter="studio" aria-pressed="false">Salon</button>
       </div>
-    </div> -->
-
-    <!--
-      MANUAL GALLERY GUIDE:
-      - data-category="bridal" / "hair" / "studio" (Filter button ke hisaab se badlein)
-      - data-asset="luxurysalon1" aur src="images/luxurysalon1.jpg" (Apni image ka naam likhein)
-      - <span>Bridal Couture</span> (Hover par dikhne wala title badlein)
-    -->
-    <div class="masonry-gallery" id="masonryGallery">
-
-      <!-- IMAGE 01 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon1" src="images/luxurysalon1.jpg" alt="Luxury Salon 1">
-        
-      </div>
-
-      <!-- IMAGE 02 -->
-      <div class="gallery-tile" data-category="hair">
-        <img loading="lazy" data-asset="luxurysalon2" src="images/luxurysalon2.jpg" alt="Luxury Salon 2">
-      </div>
-
-      <!-- IMAGE 03 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon3" src="images/luxurysalon3.jpg" alt="Luxury Salon 3">
-      </div>
-
-      <!-- IMAGE 04 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon4"  src="images/luxurysalon4.jpg" alt="Luxury Salon 4">
-      </div>
-
-      <!-- IMAGE 05 -->
-      <div class="gallery-tile" data-category="hair">
-        <img loading="lazy" data-asset="luxurysalon5" src="images/luxurysalon5.jpg" alt="Luxury Salon 5">
-      </div>
-
-      <!-- IMAGE 06 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon6" src="images/luxurysalon6.jpg" alt="Luxury Salon 6">
-      </div>
-
-    
-
-      <!-- IMAGE 09 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon9" src="images/luxurysalon9.jpg" alt="Luxury Salon 9">
-      </div>
-
-      <!-- IMAGE 10 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon10" src="images/luxurysalon10.jpg" alt="Luxury Salon 10">
-      </div>
-
-      
-
-      <!-- IMAGE 12 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon12" src="images/luxurysalon12.jpg" alt="Luxury Salon 12">
-      </div>
-
-      <!-- IMAGE 13 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon13" src="images/luxurysalon13.jpg" alt="Luxury Salon 13">
-      </div>
-
-      <!-- IMAGE 14 -->
-      <div class="gallery-tile" data-category="hair">
-        <img loading="lazy" data-asset="luxurysalon14" src="images/luxurysalon14.jpg" alt="Luxury Salon 14">
-      </div>
-
-      <!-- IMAGE 15 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon15" src="images/luxurysalon15.jpg" alt="Luxury Salon 15">
-      </div>
-
-      <!-- IMAGE 16 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon16" src="images/luxurysalon16.jpg" alt="Luxury Salon 16">
-      </div>
-
-      <!-- IMAGE 17 -->
-      <div class="gallery-tile" data-category="hair">
-        <img loading="lazy" data-asset="luxurysalon17" src="images/luxurysalon17.jpg" alt="Luxury Salon 17">
-      </div>
-
-      <!-- IMAGE 18 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon18" src="images/luxurysalon18.jpg" alt="Luxury Salon 18">
-      </div>
-
-      <!-- IMAGE 19 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon19" src="images/luxurysalon19.jpg" alt="Luxury Salon 19">
-      </div>
-
-      <!-- IMAGE 20 -->
-      <div class="gallery-tile" data-category="hair">
-        <img loading="lazy" data-asset="luxurysalon20" src="images/luxurysalon20.jpg" alt="Luxury Salon 20">
-      </div>
-
-      <!-- IMAGE 21 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon21" src="images/luxurysalon21.jpg" alt="Luxury Salon 21">
-      </div>
-
-      <!-- IMAGE 22 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon22" src="images/luxurysalon22.jpg" alt="Luxury Salon 22">
-      </div>
-
-      <!-- IMAGE 23 -->
-      <div class="gallery-tile" data-category="hair">
-        <img loading="lazy" data-asset="luxurysalon23" src="images/luxurysalon23.jpg" alt="Luxury Salon 23">
-      </div>
-
-      <!-- IMAGE 24 -->
-      <div class="gallery-tile" data-category="studio">
-        <img loading="lazy" data-asset="luxurysalon24" src="images/luxurysalon24.jpg" alt="Luxury Salon 24">
-      </div>
-
-      <!-- IMAGE 25 -->
-      <div class="gallery-tile" data-category="bridal">
-        <img loading="lazy" data-asset="luxurysalon25" src="images/luxurysalon25.jpg" alt="Luxury Salon 25">
-      </div>
-
-      <!-- IMAGE 26 -->
-      <div class="gallery-tile" data-category="hair">
-        <img loading="lazy" data-asset="luxurysalon26" src="images/luxurysalon26.jpg" alt="Luxury Salon 26">
-      </div>
-
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew10.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew10.webp" alt="Bridal portrait in burgundy and gold">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalonnew5.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew5.webp" alt="Taper fade with a textured top">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew7.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew7.webp" alt="Pink lehenga and soft curls">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew1.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew1.webp" alt="Gold bridal eye makeup">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew9.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew9.webp" alt="Evening makeup with a navy dress">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew4.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew4.webp" alt="Festive look in a plum sari">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew3.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew3.webp" alt="Bridal styling at the salon">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalonnew6.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew6.webp" alt="Side profile of a fresh fade">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew2.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew2.webp" alt="Bridal makeup with a statement nose ring">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalonnew8.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew8.webp" alt="Pink drape and face-framing curls">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon5.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon5.webp" alt="Honey blonde waves">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon3.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon3.webp" alt="Teal and coral festive styling">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon1.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon1.webp" alt="High fade with volume">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon12.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon12.webp" alt="Traditional red sari makeup">
+      </a>
+      <a class="gallery-tile" data-category="studio" href="images/luxurysalon22.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon22.webp" alt="Salon entrance">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon16.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon16.webp" alt="Sleek straight hair">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon13.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon13.webp" alt="Pink sari portrait">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon18.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon18.webp" alt="Long layered haircut">
+      </a>
+      <a class="gallery-tile" data-category="studio" href="images/luxurysalon23.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon23.webp" alt="Salon styling stations">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon6.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon6.webp" alt="White sari makeup look">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon20.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon20.webp" alt="Glossy dark curls">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon9.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon9.webp" alt="Soft glam in blue">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon2.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon2.webp" alt="Swept-back pompadour">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon10.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon10.webp" alt="Red and green sari styling">
+      </a>
+      <a class="gallery-tile" data-category="studio" href="images/luxurysalon25.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon25.webp" alt="Pedicure chair">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon4.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon4.webp" alt="Teal sari makeup in daylight">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon21.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon21.webp" alt="Red ombré hair">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon14.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon14.webp" alt="Blue sari portrait">
+      </a>
+      <a class="gallery-tile" data-category="studio" href="images/luxurysalon26.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon26.webp" alt="Salon treatment room">
+      </a>
+      <a class="gallery-tile" data-category="makeup" href="images/luxurysalon15.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon15.webp" alt="Orange bridal look">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon17.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon17.webp" alt="Long straight finish">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon19.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon19.webp" alt="Soft layers and volume">
+      </a>
+      <a class="gallery-tile" data-category="hair" href="images/luxurysalon24.jpeg">
+        <img loading="lazy" decoding="async" src="images/previews/luxurysalon24.webp" alt="Layered blowout">
+      </a>
+    </div>
+    <div class="gallery-bottom">
+      <span id="galleryCount" role="status"></span>
+      <button id="galleryMore" aria-controls="galleryGrid" hidden>View more photos</button>
     </div>
   </div>
 </section>
@@ -631,7 +607,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalon7.png" alt="Women's Menu Page 1">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalon7.webp" data-full="images/luxurysalon7.png" alt="Women's Menu Page 1">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Bridal </h4>
@@ -643,7 +619,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricemen.png" alt="Men's Grooming & Salon Menu">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricemen.webp" data-full="images/luxurysalonpricemen.png" alt="Men's Grooming & Salon Menu">
             </div>
             <div class="rate-card-footer">
               <h4>Men's Grooming Menu</h4>
@@ -656,7 +632,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalon8.png" alt="Women's Menu Page 1">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalon8.webp" data-full="images/luxurysalon8.png" alt="Women's Menu Page 1">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Combo Pack</h4>
@@ -668,7 +644,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen1.png" alt="Women's Menu Page 1">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen1.webp" data-full="images/luxurysalonpricewomen1.png" alt="Women's Menu Page 1">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • I</h4>
@@ -681,7 +657,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalon11.png" alt="Women's Menu Page 1">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalon11.webp" data-full="images/luxurysalon11.png" alt="Women's Menu Page 1">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • I</h4>
@@ -699,7 +675,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen2.png" alt="Women's Menu Page 2">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen2.webp" data-full="images/luxurysalonpricewomen2.png" alt="Women's Menu Page 2">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • II</h4>
@@ -712,7 +688,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen3.png" alt="Women's Menu Page 3">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen3.webp" data-full="images/luxurysalonpricewomen3.png" alt="Women's Menu Page 3">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • III</h4>
@@ -725,7 +701,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen4.png" alt="Women's Menu Page 4">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen4.webp" data-full="images/luxurysalonpricewomen4.png" alt="Women's Menu Page 4">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • IV</h4>
@@ -738,7 +714,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen5.png" alt="Women's Menu Page 5">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen5.webp" data-full="images/luxurysalonpricewomen5.png" alt="Women's Menu Page 5">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • V</h4>
@@ -751,7 +727,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen6.png" alt="Women's Menu Page 6">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen6.webp" data-full="images/luxurysalonpricewomen6.png" alt="Women's Menu Page 6">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • VI</h4>
@@ -764,7 +740,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen7.png" alt="Women's Menu Page 7">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen7.webp" data-full="images/luxurysalonpricewomen7.png" alt="Women's Menu Page 7">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • VII</h4>
@@ -777,7 +753,7 @@
         <div class="swiper-slide">
           <div class="rate-card">
             <div class="rate-card-img-wrap">
-              <img src="images/luxurysalonpricewomen8.png" alt="Women's Menu Page 8">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen8.webp" data-full="images/luxurysalonpricewomen8.png" alt="Women's Menu Page 8">
             </div>
             <div class="rate-card-footer">
               <h4>Women's Menu • VIII</h4>
@@ -857,7 +833,7 @@
   <div class="container">
     <div class="footer-row">
       <a href="#home" class="brand">
-        <img data-asset="luxurysalonlogo" src="images/luxurysalonlogo.png" alt="Logo">
+        <img src="images/previews/luxurysalonlogo.webp" alt="Logo">
         <div class="brand-title">
           LUXURY
           <small>SALON &amp; MAKEUP ACADEMY</small>
@@ -904,11 +880,13 @@
 </div>
 
 <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
-<div class="lightbox" id="lightbox">
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
-  <img id="lightboxImg" src="" alt="Preview">
-  <div class="lightbox-title" id="lightboxTitle"></div>
-</div>
+  <button class="photo-arrow" id="photoPrev" aria-label="Previous photo">‹</button>
+  <img id="lightboxImg" alt="">
+  <button class="photo-arrow" id="photoNext" aria-label="Next photo">›</button>
+  <div class="lightbox-title" id="lightboxTitle" aria-live="polite"></div>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="script.js"></script>

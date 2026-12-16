@@ -1,33 +1,5 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-  /* =======================================================================
-     1. SMART IMAGE EXTENSION RESOLVER (.jpg / .png / .jpeg / .webp)
-        Automatically loads your images from images/ folder regardless of file extension.
-     ======================================================================= */
-const EXTENSIONS = ['jpeg', 'jpg', 'png', 'webp'];
-
-  function resolveImage(imgEl, baseName) {
-    let idx = 0;
-    imgEl.src = `images/${baseName}.${EXTENSIONS[idx]}`;
-    imgEl.onerror = function () {
-      idx++;
-      if (idx < EXTENSIONS.length) {
-        imgEl.src = `images/${baseName}.${EXTENSIONS[idx]}`;
-      } else {
-        imgEl.onerror = null;
-      }
-    };
-  }
-
-  document.querySelectorAll('img[data-asset]').forEach(img => {
-    resolveImage(img, img.dataset.asset);
-  });
-
-
-
-  /* =======================================================================
-     3. HERO MULTI-IMAGE SLIDER WITH LIVE PROGRESS BAR
-     ======================================================================= */
   const progressBar = document.getElementById('slideProgress');
   const slideCounter = document.getElementById('slideCurrent');
   const SLIDE_DELAY = 5000;
@@ -43,7 +15,7 @@ const EXTENSIONS = ['jpeg', 'jpg', 'png', 'webp'];
     });
   }
 
-  const heroSwiper = new Swiper('.heroSwiper', {
+  if (window.Swiper) new Swiper('.heroSwiper', {
     effect: 'fade',
     fadeEffect: { crossFade: true },
     speed: 1100,
@@ -80,60 +52,100 @@ const EXTENSIONS = ['jpeg', 'jpg', 'png', 'webp'];
       item.classList.add('active');
       ritualPreviewImg.style.opacity = '0.35';
       setTimeout(() => {
-        resolveImage(ritualPreviewImg, item.dataset.img);
+        ritualPreviewImg.src = `images/previews/${item.dataset.img}.webp`;
         ritualPreviewTitle.textContent = item.dataset.label;
         ritualPreviewImg.style.opacity = '1';
       }, 160);
     });
   });
 
-  /* =======================================================================
-     5. POPULATE ALL 26 LOOKBOOK IMAGES (luxurysalon1 to luxurysalon26)
-     ======================================================================= */
-  const masonryGallery = document.getElementById('masonryGallery');
-  const categories = ['bridal', 'hair', 'studio'];
-  const titles = {
-    bridal: 'Bridal Couture',
-    hair: 'Hair Architecture',
-    studio: 'Studio & Academy'
-  };
+  const tiles = [...document.querySelectorAll('.gallery-tile')];
+  const filters = document.querySelectorAll('[data-filter]');
+  const more = document.getElementById('galleryMore');
+  const count = document.getElementById('galleryCount');
+  const batchSize = 10;
+  let collection = tiles;
+  let limit = batchSize;
 
-  
-
-  /* Filter Pills */
-  
-
-  /* =======================================================================
-     6. FULLSCREEN LIGHTBOX (FOR LOOKBOOK + PRICING RATE CARDS)
-     ======================================================================= */
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxTitle = document.getElementById('lightboxTitle');
-
-  function openLightbox(src, title) {
-    lightboxImg.src = src;
-    lightboxTitle.textContent = title || '';
-    lightbox.classList.add('open');
+  function renderGallery() {
+    const visible = collection.slice(0, limit);
+    tiles.forEach(tile => {
+      tile.hidden = !visible.includes(tile);
+      tile.classList.toggle('featured', tile === visible[0] && collection === tiles);
+    });
+    count.textContent = `${visible.length} of ${collection.length} photos`;
+    more.hidden = visible.length === collection.length;
   }
 
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(filter => filter.setAttribute('aria-pressed', filter === button));
+    const category = button.dataset.filter;
+    collection = category === 'all' ? tiles : tiles.filter(tile => tile.dataset.category === category);
+    limit = batchSize;
+    renderGallery();
+  }));
+  more.addEventListener('click', () => {
+    const next = collection[limit];
+    limit += batchSize;
+    renderGallery();
+    next?.focus({ preventScroll: true });
+  });
+  renderGallery();
+
+  const viewer = document.getElementById('lightbox');
+  const photo = document.getElementById('lightboxImg');
+  const caption = document.getElementById('lightboxTitle');
+  const prev = document.getElementById('photoPrev');
+  const next = document.getElementById('photoNext');
+  let current = -1;
+
+  function preview(img, full, title) {
+    prev.hidden = next.hidden = current === -1;
+    photo.src = img.src;
+    photo.alt = img.alt;
+    caption.textContent = title;
+    if (!viewer.open) viewer.showModal();
+    // Keep the preview visible until the selected original is ready.
+    const original = new Image();
+    original.onload = () => {
+      if (viewer.open && photo.src === img.src) photo.src = original.src;
+    };
+    original.src = full;
+  }
+
+  function showPhoto(index) {
+    current = (index + collection.length) % collection.length;
+    const tile = collection[current];
+    const img = tile.querySelector('img');
+    preview(img, tile.href, `${current + 1} / ${collection.length} · ${img.alt}`);
+  }
+
+  tiles.forEach(tile => tile.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    showPhoto(collection.indexOf(tile));
+  }));
+  prev.onclick = () => showPhoto(current - 1);
+  next.onclick = () => showPhoto(current + 1);
+  viewer.addEventListener('keydown', event => {
+    if (current < 0) return;
+    if (event.key === 'ArrowLeft') showPhoto(current - 1);
+    if (event.key === 'ArrowRight') showPhoto(current + 1);
+  });
   document.querySelectorAll('.rate-card').forEach(card => {
     card.addEventListener('click', () => {
+      current = -1;
       const img = card.querySelector('img');
-      const title = card.querySelector('h4')?.textContent || 'Rate Card';
-      openLightbox(img.src, title);
+      preview(img, img.dataset.full, card.querySelector('h4')?.textContent || img.alt);
     });
   });
-
-  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) lightbox.classList.remove('open');
+  document.getElementById('lightboxClose').onclick = () => viewer.close();
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
   });
 
-  /* =======================================================================
-     7. REVIEWS SWIPER, HEADER SCROLL & WHATSAPP BOOKING
-     ======================================================================= */
   /* ---------------- PRICING LEFT-RIGHT SLIDER ---------------- */
-new Swiper('.pricingSwiper', {
+  if (window.Swiper) new Swiper('.pricingSwiper', {
   slidesPerView: 1.15,
   spaceBetween: 24,
   grabCursor: true,
@@ -155,12 +167,34 @@ new Swiper('.pricingSwiper', {
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
 
-  window.addEventListener('scroll', () => {
+  const links = [...navLinks.querySelectorAll('a')];
+  const sections = [...document.querySelectorAll('section[id]')];
+  let activeId;
+  function updateNavigation() {
     header.classList.toggle('scrolled', window.scrollY > 50);
-  });
+    const line = header.offsetHeight + window.innerHeight * 0.2;
+    const id = sections.findLast(section => section.getBoundingClientRect().top <= line)?.id;
+    if (id === activeId) return;
+    activeId = id;
+    links.forEach(link => {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+  window.addEventListener('load', updateNavigation);
+  updateNavigation();
 
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', open);
+  }
+  menuToggle.onclick = () => setMenu(!navLinks.classList.contains('open'));
+  links.forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setMenu(false);
+  });
 
   document.getElementById('bookingForm').addEventListener('submit', (e) => {
     e.preventDefault();

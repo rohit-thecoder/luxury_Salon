@@ -646,99 +646,104 @@ section {
   .atelier-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- SALON SERVICES ---------- */
+/* ---------- INTERACTIVE SIGNATURE RITUALS ---------- */
 .services-section {
-  background: var(--silk);
+  background: var(--sand);
   color: var(--ink-dark);
-  padding-block: clamp(105px, 8vw, 130px) clamp(64px, 7vw, 110px);
 }
-.services-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin-bottom: clamp(22px, 3vw, 42px);
-}
-.services-heading em { color: #88632e; }
-.services-section a {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 44px;
-  font-size: .88rem;
-  font-weight: 600;
-}
-.services-section a span { font-size: 1.15rem; transition: transform .25s; }
-.services-section a:hover span { transform: translateX(4px); }
-.services-heading a { border-bottom: 1px solid #977344; }
-.services-grid {
+
+.services-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 32px);
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  margin-top: 3.5rem;
 }
-.service {
+
+.ritual-list {
+  border-top: 1px solid var(--border-dark);
+}
+
+.ritual-item {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--border-dark);
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: padding 0.4s var(--ease-couture);
+}
+
+.ritual-item:hover, .ritual-item.active {
+  padding-left: 14px;
+}
+
+.ritual-num {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.ritual-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.ritual-info p {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.ritual-tag {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid var(--border-dark);
+  transition: all 0.3s;
+}
+
+.ritual-item.active .ritual-tag,
+.ritual-item:hover .ritual-tag {
+  background: var(--obsidian);
+  color: var(--gold-bright);
+  border-color: var(--obsidian);
+}
+
+.ritual-preview {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  min-height: clamp(420px, 38vw, 550px);
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 10px;
-  background: var(--charcoal);
-  color: var(--silk);
+  background: var(--obsidian);
 }
-.service img, .service::before {
-  position: absolute;
-  inset: 0;
+
+.ritual-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
-  z-index: -2;
+  transition: opacity 0.45s ease, transform 0.8s var(--ease-couture);
 }
-.service:nth-child(2) img { object-position: center 85%; }
-.service:last-child img { object-position: center bottom; }
-.service::before {
-  content: '';
-  z-index: -1;
-  background: linear-gradient(0deg, #100c09 0%, #100c09df 23%, #100c0970 49%, transparent 72%);
-}
-.service > div { padding: clamp(20px, 2vw, 32px); width: 100%; }
-.service h3 { font: 500 clamp(1.7rem, 2.35vw, 2.5rem)/1.1 var(--font-serif); }
-.service p { margin: 12px 0; line-height: 1.55; font-size: .9rem; min-height: 3.1em; }
-.service a {
+
+.ritual-preview-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px;
+  background: linear-gradient(180deg, transparent, rgba(11, 10, 9, 0.88));
+  color: var(--ink-light);
   display: flex;
   justify-content: space-between;
-  padding-top: 9px;
-  border-top: 1px solid #dfc18366;
-  color: var(--gold-bright);
+  align-items: center;
 }
-.service a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-#bookingForm { scroll-margin-top: 100px; }
-@media (prefers-reduced-motion: no-preference) {
-  .service img { transition: transform .65s var(--ease-couture); }
-  .service:is(:hover, :focus-within) img { transform: scale(1.035); }
-}
-@media (max-width: 900px) {
-  .services-grid { grid-template-columns: 1fr; }
-  .service { min-height: 280px; }
-  .service img { width: 50%; }
-  .service::before { background: linear-gradient(90deg, transparent 28%, var(--charcoal) 50%); }
-  .service > div { margin-left: 47%; }
-}
-@media (max-width: 580px) {
-  .services-heading h2 { font-size: clamp(1.85rem, 8.6vw, 2.4rem); }
-  .services-heading a { gap: 6px; font-size: .8rem; }
-  .service { min-height: clamp(375px, 105vw, 465px); }
-  .service img { width: 100%; }
-  .service::before { background: linear-gradient(0deg, #100c09 0%, #100c09dc 30%, transparent 78%); }
-  .service > div { margin-left: 0; }
-  .service p { min-height: auto; }
 
-}
-@media (max-width: 1400px) {
-  body:has(#navLinks a[href="#rituals"][aria-current]) .float-dock { visibility: hidden; }
+@media (max-width: 960px) {
+  .services-layout { grid-template-columns: 1fr; }
+  .ritual-preview { aspect-ratio: 16 / 10; }
 }
 
 /* ---------- STUDIO LOOKBOOK ---------- */

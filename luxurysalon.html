@@ -11,7 +11,7 @@
 <meta name="keywords" content="Luxury Salon, best salon in bokaro, luxury salon and makeup academy, best salon in sector 4 bokaro, bridal makeup in bokaro, makeup academy bokaro, hair spa bokaro steel city, hydra facial bokaro, nail art bokaro, beauty parlour bokaro jharkhand">
 <meta name="author" content="Luxury Salon &amp; Makeup Academy">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<link rel="canonical" href="https://luxurysalonacademy.in/">
+<link rel="canonical" href="https://luxurysalonacademy.com/">
 
 <!-- Local Geo-Targeting Meta Tags (Bokaro Steel City, Jharkhand) -->
 <meta name="geo.region" content="IN-JH">
@@ -24,8 +24,8 @@
 <meta property="og:title" content="Luxury Salon &amp; Makeup Academy | Best Salon in Bokaro">
 <meta property="og:description" content="Haute bridal artistry, precision hair couture, clinical hydra skin studio &amp; certified beauty academy in Sector 4, Bokaro Steel City.">
 <meta property="og:type" content="business.business">
-<meta property="og:url" content="https://luxurysalonacademy.in/">
-<meta property="og:image" content="https://luxurysalonacademy.in/images/luxurysalonfront.jpg">
+<meta property="og:url" content="https://luxurysalonacademy.com/">
+<meta property="og:image" content="https://luxurysalonacademy.com/images/luxurysalonfront.jpeg">
 <meta property="og:image:alt" content="Luxury Salon &amp; Makeup Academy Interior in Sector 4 Bokaro">
 <meta property="og:locale" content="en_IN">
 
@@ -33,10 +33,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Luxury Salon &amp; Makeup Academy | Best Salon in Bokaro">
 <meta name="twitter:description" content="Premium hair, bridal makeup, skin rituals &amp; certified makeup academy in Sector 4, Bokaro Steel City.">
-<meta name="twitter:image" content="https://luxurysalonacademy.in/images/luxurysalonfront.jpg">
+<meta name="twitter:image" content="https://luxurysalonacademy.com/images/luxurysalonfront.jpeg">
+
+<!-- Register before images load, including previews changed by the service switcher. -->
+<script>
+  document.addEventListener('error', function (event) {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+    const source = new URL(image.src, document.baseURI);
+    const preview = source.pathname.match(/\/images\/previews\/(luxurysalon\w+)\.webp$/);
+    if (!preview || source.origin !== location.origin) return;
+
+    // Gallery and pricing cards already link to the exact original.
+    const original = image.dataset.full || image.closest('.gallery-tile')?.href;
+    const extension = preview[1] === 'luxurysalonlogo' ? 'png' : 'jpeg';
+    image.src = original || ('images/' + preview[1] + '.' + extension);
+  }, true);
+</script>
 
 <!-- Favicon & Apple Touch Icon -->
-<link rel="icon" type="image/webp" href="images/previews/luxurysalonlogo.webp">
+<link rel="icon" type="image/png" href="images/luxurysalonlogo.png">
 <link rel="apple-touch-icon" href="images/luxurysalonlogo.png">
 
 <!-- Editorial Couture Typography: Cinzel + Cormorant Garamond + Manrope -->
@@ -53,7 +69,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BeautySalon",
-  "@id": "https://luxurysalonacademy.in/#salon",
+  "@id": "https://luxurysalonacademy.com/#salon",
   "name": "Luxury Salon & Makeup Academy",
   "alternateName": [
     "Luxury Salon Bokaro",
@@ -61,12 +77,12 @@
     "Best Salon in Bokaro"
   ],
   "description": "Premier luxury salon and certified makeup academy in Sector 4, Bokaro Steel City offering HD bridal makeup, hair styling, keratin spa, clinical facials, nail extensions, and professional beauty courses.",
-  "url": "https://luxurysalonacademy.in/",
-  "logo": "https://luxurysalonacademy.in/images/luxurysalonlogo.png",
+  "url": "https://luxurysalonacademy.com/",
+  "logo": "https://luxurysalonacademy.com/images/luxurysalonlogo.png",
   "image": [
-    "https://luxurysalonacademy.in/images/luxurysalonfront.jpg",
-    "https://luxurysalonacademy.in/images/luxurysalon1.jpg",
-    "https://luxurysalonacademy.in/images/luxurysalon2.jpg"
+    "https://luxurysalonacademy.com/images/luxurysalonfront.jpeg",
+    "https://luxurysalonacademy.com/images/luxurysalon1.jpeg",
+    "https://luxurysalonacademy.com/images/luxurysalon2.jpeg"
   ],
   "telephone": "+91-95071-78364",
   "priceRange": "₹₹",

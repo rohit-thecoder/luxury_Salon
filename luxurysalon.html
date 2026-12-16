@@ -590,178 +590,395 @@
   <div class="container">
     <div class="pricing-header-row">
       <div>
-        <span class="kicker">Menu &amp; Tariffs</span>
+        <span class="kicker">Salon menu</span>
         <h2 class="title-serif">Service <em>Pricing</em></h2>
-        <p>Swipe left or right to browse rate cards • Tap any card for full-screen zoom.</p>
       </div>
-
       <div class="pricing-nav-controls">
-        <button class="pricing-arrow" id="pricePrev" aria-label="Previous Rate Card">←</button>
-        <button class="pricing-arrow" id="priceNext" aria-label="Next Rate Card">→</button>
+        <select id="priceJump" aria-label="Choose a service menu">
+          <option value="" disabled selected>Choose a menu</option>
+          <option value="0">Special offers</option>
+          <option value="3">Men’s Grooming</option>
+          <option value="4">Hair &amp; Threading</option>
+          <option value="5">Hair Spa &amp; Colour</option>
+          <option value="6">Body &amp; Hand Care</option>
+          <option value="7">Nails, Cleanup &amp; Wax</option>
+          <option value="8">Hair Treatments</option>
+          <option value="9">Waxing</option>
+          <option value="10">Facials</option>
+          <option value="11">Occasion Makeup</option>
+        </select>
+        <button class="pricing-arrow" id="pricePrev" aria-label="Previous card">←</button>
+        <button class="pricing-arrow" id="priceNext" aria-label="Next card">→</button>
       </div>
     </div>
-
     <div class="swiper pricingSwiper">
       <div class="swiper-wrapper">
-
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalon7.webp" data-full="images/luxurysalon7.png" alt="Women's Menu Page 1">
+          <article class="rate-card" data-original="images/luxurysalon7.png">
+            <div class="package">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew10.webp" alt="">
+              <div class="package-copy">
+                <small>Special offer</small>
+                <h3>Bridal Beauty</h3>
+                <strong>20% off</strong>
+                <p>Bridal makeup and hairstyling for your wedding day.</p>
+              </div>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Bridal </h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Bridal Beauty">View offer <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricemen.webp" data-full="images/luxurysalonpricemen.png" alt="Men's Grooming & Salon Menu">
+          <article class="rate-card" data-original="images/luxurysalon8.png">
+            <div class="package">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew9.webp" alt="">
+              <div class="package-copy">
+                <small>Special offer</small>
+                <h3>Party Makeup</h3>
+                <strong>₹10,000</strong>
+                <p>Six party makeup bookings with hairstyling. Limited-period offer.</p>
+              </div>
             </div>
-            <div class="rate-card-footer">
-              <h4>Men's Grooming Menu</h4>
-     
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Party Makeup">View offer <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalon8.webp" data-full="images/luxurysalon8.png" alt="Women's Menu Page 1">
+          <article class="rate-card" data-original="images/luxurysalon11.png">
+            <div class="package">
+              <img loading="lazy" decoding="async" src="images/previews/luxurysalonnew1.webp" alt="">
+              <div class="package-copy">
+                <small>Special offer</small>
+                <h3>Engagement Makeup</h3>
+                <strong>15% off</strong>
+                <p>Long-lasting makeup with a natural, photo-ready finish.</p>
+              </div>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Combo Pack</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Engagement Makeup">View offer <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen1.webp" data-full="images/luxurysalonpricewomen1.png" alt="Women's Menu Page 1">
+          <article class="rate-card" data-original="images/luxurysalonpricemen.png">
+            <div class="tariff">
+              <small>Men’s menu &nbsp; / &nbsp; 01</small>
+              <h3>Men’s Grooming</h3>
+              <table>
+                <thead><tr><th scope="col">Styling</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Beard Set</th><td>₹100</td></tr>
+                  <tr><th scope="row">Hair Cut</th><td>₹200</td></tr>
+                  <tr><th scope="row">Kids’ Hair Cut</th><td>₹150</td></tr>
+                  <tr><th scope="row">Shaving</th><td>₹100</td></tr>
+                  <tr><th scope="row">Hair Wash</th><td>₹100</td></tr>
+                  <tr><th scope="row">Eyebrow</th><td>₹30</td></tr>
+                  <tr><th scope="row">Hair Styling</th><td>₹150</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Hair Spa</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Nourishing Hair Spa</th><td>₹800</td></tr>
+                  <tr><th scope="row">Repair Hair Spa</th><td>₹1,000</td></tr>
+                  <tr><th scope="row">Anti Hair Fall Spa</th><td>₹1,200</td></tr>
+                  <tr><th scope="row">Anti Dandruff Hair Spa</th><td>₹1,200</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Pedicure &amp; Massage</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Normal Pedicure (45 min)</th><td>₹700</td></tr>
+                  <tr><th scope="row">French Pedicure (60 min)</th><td>₹800</td></tr>
+                  <tr><th scope="row">De-Tan Pedicure (60 min)</th><td>₹900</td></tr>
+                  <tr><th scope="row">Crystal Pedicure (60 min)</th><td>₹1,600</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • I</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Men’s Grooming">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalon11.webp" data-full="images/luxurysalon11.png" alt="Women's Menu Page 1">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen1.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 02</small>
+              <h3>Hair &amp; Threading</h3>
+              <table>
+                <thead><tr><th scope="col">Hair Services</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Hair Cut</th><td>₹500</td></tr>
+                  <tr><th scope="row">Trimming</th><td>₹300</td></tr>
+                  <tr><th scope="row">Kids’ Hair Cut</th><td>₹200</td></tr>
+                  <tr><th scope="row">Hair Wash &amp; Blow Dry</th><td>₹300</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Threading</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Forehead</th><td>₹30</td></tr>
+                  <tr><th scope="row">Upper Lips</th><td>₹30</td></tr>
+                  <tr><th scope="row">Eyebrow</th><td>₹40</td></tr>
+                  <tr><th scope="row">Chin</th><td>₹30</td></tr>
+                  <tr><th scope="row">Lower Lips</th><td>₹30</td></tr>
+                  <tr><th scope="row">Full Face</th><td>₹250</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Hair Styling</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Ironing</th><td>₹700</td></tr>
+                  <tr><th scope="row">Curling</th><td>₹900</td></tr>
+                  <tr><th scope="row">Hair Do</th><td>₹800–₹2,000</td></tr>
+                  <tr><th scope="row">Advanced Hair Styling</th><td>₹1,500</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • I</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Hair &amp; Threading">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-        <!-- 1. MEN RATE CARD -->
-        
-
-        <!-- 2. WOMEN RATE CARD 1 -->
-        
-
-        <!-- 3. WOMEN RATE CARD 2 -->
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen2.webp" data-full="images/luxurysalonpricewomen2.png" alt="Women's Menu Page 2">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen2.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 03</small>
+              <h3>Hair Spa &amp; Colour</h3>
+              <table>
+                <thead><tr><th scope="col">Hair Spa</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Nourishing Hair Spa</th><td>₹1,000</td></tr>
+                  <tr><th scope="row">Repair Hair Spa</th><td>₹2,000</td></tr>
+                  <tr><th scope="row">Anti Hair Loss Spa</th><td>₹3,000</td></tr>
+                  <tr><th scope="row">Anti-Dandruff Hair Spa</th><td>₹2,500</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Hair Colour</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Root Touch-Up (Ammonia Free)</th><td>₹1,300</td></tr>
+                  <tr><th scope="row">Global Colour (Ammonia Free)</th><td>₹3,000</td></tr>
+                  <tr><th scope="row">Root Touch-Up (Ammonia Base)</th><td>₹1,000</td></tr>
+                  <tr><th scope="row">Global Colour (Ammonia Base)</th><td>₹2,500</td></tr>
+                  <tr><th scope="row">Highlight (Per Strip)</th><td>₹300</td></tr>
+                  <tr><th scope="row">Global Fashion Colour</th><td>₹4,000</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • II</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Hair Spa &amp; Colour">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-        <!-- 4. WOMEN RATE CARD 3 -->
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen3.webp" data-full="images/luxurysalonpricewomen3.png" alt="Women's Menu Page 3">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen3.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 04</small>
+              <h3>Body &amp; Hand Care</h3>
+              <table>
+                <thead><tr><th scope="col">Body Treatment</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Body De-Tan</th><td>₹2,000</td></tr>
+                  <tr><th scope="row">Full Body Bleach</th><td>₹2,000</td></tr>
+                  <tr><th scope="row">Full Body Polishing</th><td>₹3,500</td></tr>
+                  <tr><th scope="row">De-Tan Body Polishing</th><td>₹4,000</td></tr>
+                  <tr><th scope="row">Crystal Body Polishing</th><td>₹5,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">De-Tan Mask</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">De-Tan Mask</th><td>₹1,000</td></tr>
+                  <tr><th scope="row">O3 De-Tan Mask</th><td>₹1,200</td></tr>
+                  <tr><th scope="row">Whitening Mask</th><td>₹600</td></tr>
+                  <tr><th scope="row">Power Mask</th><td>₹1,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Manicure &amp; Massage</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Normal Manicure (20 min)</th><td>₹500</td></tr>
+                  <tr><th scope="row">French Manicure (45 min)</th><td>₹700</td></tr>
+                  <tr><th scope="row">De-Tan Manicure (45 min)</th><td>₹800</td></tr>
+                  <tr><th scope="row">Crystal Manicure (60 min)</th><td>₹1,600</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • III</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Body &amp; Hand Care">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-        <!-- 5. WOMEN RATE CARD 4 -->
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen4.webp" data-full="images/luxurysalonpricewomen4.png" alt="Women's Menu Page 4">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen4.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 05</small>
+              <h3>Nails, Cleanup &amp; Wax</h3>
+              <table>
+                <thead><tr><th scope="col">Nail Extensions</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Gel Polish</th><td>₹800</td></tr>
+                  <tr><th scope="row">Acrylic Extension</th><td>₹2,200</td></tr>
+                  <tr><th scope="row">Gel Extension</th><td>₹2,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Cleanup</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Fruit Cleanup</th><td>₹600</td></tr>
+                  <tr><th scope="row">De-Tan Cleanup</th><td>₹900</td></tr>
+                  <tr><th scope="row">Vitamin C Cleanup</th><td>₹900</td></tr>
+                  <tr><th scope="row">O3 Cleanup</th><td>₹2,000</td></tr>
+                  <tr><th scope="row">Shine &amp; Glow Cleanup</th><td>₹2,000</td></tr>
+                  <tr><th scope="row">Diamond Cleanup</th><td>₹2,500</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Rica Wax</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Underarms</th><td>₹250</td></tr>
+                  <tr><th scope="row">Half Leg</th><td>₹800</td></tr>
+                  <tr><th scope="row">Half Hand</th><td>₹800</td></tr>
+                  <tr><th scope="row">Full Hand</th><td>₹1,000</td></tr>
+                  <tr><th scope="row">Full Leg</th><td>₹1,600</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • IV</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Nails, Cleanup &amp; Wax">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-        <!-- 6. WOMEN RATE CARD 5 -->
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen5.webp" data-full="images/luxurysalonpricewomen5.png" alt="Women's Menu Page 5">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen5.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 06</small>
+              <h3>Hair Treatments</h3>
+              <table>
+                <thead><tr><th scope="col">Massage</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Dry Head Massage</th><td>₹150</td></tr>
+                  <tr><th scope="row">Oil Head Massage</th><td>₹200</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Hair Treatment</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">G.K Keratin</th><td>₹3,999</td></tr>
+                  <tr><th scope="row">Keratin</th><td>₹2,999</td></tr>
+                  <tr><th scope="row">N.K Botox</th><td>₹5,999</td></tr>
+                  <tr><th scope="row">Boto Plastia</th><td>₹4,999</td></tr>
+                  <tr><th scope="row">Straightening</th><td>₹3,000</td></tr>
+                  <tr><th scope="row">Rebonding</th><td>₹3,000</td></tr>
+                  <tr><th scope="row">Smoothening</th><td>₹3,000</td></tr>
+                  <tr><th scope="row">Kera Smoothening</th><td>₹6,999</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • V</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Hair Treatments">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-        <!-- 7. WOMEN RATE CARD 6 -->
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen6.webp" data-full="images/luxurysalonpricewomen6.png" alt="Women's Menu Page 6">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen6.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 07</small>
+              <h3>Waxing</h3>
+              <table>
+                <thead><tr><th scope="col">Waxing</th><th scope="col">Normal</th><th scope="col">White Rica</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Full Hand</th><td>₹400</td><td>₹600</td></tr>
+                  <tr><th scope="row">Full Leg</th><td>₹800</td><td>₹1,200</td></tr>
+                  <tr><th scope="row">Underarms</th><td>₹150</td><td>₹200</td></tr>
+                  <tr><th scope="row">Half Leg</th><td>₹400</td><td>₹600</td></tr>
+                  <tr><th scope="row">Full Back</th><td>₹400</td><td>₹700</td></tr>
+                  <tr><th scope="row">Half Back</th><td>₹200</td><td>₹250</td></tr>
+                  <tr><th scope="row">Tummy Wax</th><td>₹400</td><td>₹400</td></tr>
+                  <tr><th scope="row">Full Body</th><td>₹2,500</td><td>₹3,500</td></tr>
+                  <tr><th scope="row">Bikini Wax</th><td>₹1,000</td><td>₹2,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Green Apple Wax</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Full Hand</th><td>₹800</td></tr>
+                  <tr><th scope="row">Full Leg</th><td>₹1,600</td></tr>
+                  <tr><th scope="row">Underarms</th><td>₹250</td></tr>
+                  <tr><th scope="row">Half Leg</th><td>₹800</td></tr>
+                  <tr><th scope="row">Full Back</th><td>₹800</td></tr>
+                  <tr><th scope="row">Half Back</th><td>₹400</td></tr>
+                  <tr><th scope="row">Tummy Wax</th><td>₹400</td></tr>
+                  <tr><th scope="row">Full Body</th><td>₹5,000</td></tr>
+                  <tr><th scope="row">Bikini Wax</th><td>₹3,500</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • VI</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Waxing">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-        <!-- 8. WOMEN RATE CARD 7 -->
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen7.webp" data-full="images/luxurysalonpricewomen7.png" alt="Women's Menu Page 7">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen7.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 08</small>
+              <h3>Facials</h3>
+              <table>
+                <thead><tr><th scope="col">Signature Facials</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Ultra Bright (Pigmentation)</th><td>₹4,500</td></tr>
+                  <tr><th scope="row">Ultimo Pearl</th><td>₹4,700</td></tr>
+                  <tr><th scope="row">Diamond Luxury</th><td>₹5,000</td></tr>
+                  <tr><th scope="row">Hydra Facial</th><td>₹3,500–₹5,000</td></tr>
+                  <tr><th scope="row">O3+ Facial</th><td>₹3,500–₹7,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Essential Facials</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Hydra Vitals (Dry &amp; Dehydrated)</th><td>₹1,200</td></tr>
+                  <tr><th scope="row">Pura Vitals (Normal to Oily)</th><td>₹1,500</td></tr>
+                  <tr><th scope="row">Re-Balancing (Oily / Combination)</th><td>₹2,000</td></tr>
+                  <tr><th scope="row">Detox De-Tan (Oily / Combination)</th><td>₹2,100</td></tr>
+                  <tr><th scope="row">Acne Care (Acne-Prone)</th><td>₹2,000</td></tr>
+                  <tr><th scope="row">Whitening (Dull / Uneven Tone)</th><td>₹2,500</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • VII</h4>
-              
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Facials">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
-        <!-- 9. WOMEN RATE CARD 8 -->
         <div class="swiper-slide">
-          <div class="rate-card">
-            <div class="rate-card-img-wrap">
-              <img loading="lazy" decoding="async" src="images/previews/luxurysalonpricewomen8.webp" data-full="images/luxurysalonpricewomen8.png" alt="Women's Menu Page 8">
+          <article class="rate-card" data-original="images/luxurysalonpricewomen8.png">
+            <div class="tariff">
+              <small>Women’s menu &nbsp; / &nbsp; 09</small>
+              <h3>Occasion Makeup</h3>
+              <table>
+                <thead><tr><th scope="col">Bridal Makeup</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Manual Makeup</th><td>₹8,000</td></tr>
+                  <tr><th scope="row">Manual HD</th><td>₹10,500</td></tr>
+                  <tr><th scope="row">Air Brush</th><td>₹14,000</td></tr>
+                  <tr><th scope="row">Air Brush HD</th><td>₹16,000</td></tr>
+                  <tr><th scope="row">Celebrity Makeup</th><td>₹18,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Engagement Makeup</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Manual Makeup</th><td>₹6,000</td></tr>
+                  <tr><th scope="row">Manual HD</th><td>₹7,000</td></tr>
+                  <tr><th scope="row">Air Brush</th><td>₹10,000</td></tr>
+                  <tr><th scope="row">Air Brush HD</th><td>₹12,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Reception Makeup</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Manual Makeup</th><td>₹7,000</td></tr>
+                  <tr><th scope="row">Manual HD</th><td>₹8,000</td></tr>
+                  <tr><th scope="row">Air Brush</th><td>₹12,000</td></tr>
+                  <tr><th scope="row">Air Brush HD</th><td>₹14,000</td></tr>
+                  <tr><th scope="row">Celebrity Makeup</th><td>₹18,000</td></tr>
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th scope="col">Party Makeup</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Party Makeup</th><td>₹3,500</td></tr>
+                  <tr><th scope="row">Basic Makeup</th><td>₹2,500</td></tr>
+                  <tr><th scope="row">Party Makeup HD</th><td>₹5,000</td></tr>
+                  <tr><th scope="row">Air Brush HD</th><td>₹7,000</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="rate-card-footer">
-              <h4>Women's Menu • VIII</h4>
-          
-            </div>
-          </div>
+            <button aria-haspopup="dialog" aria-label="View Occasion Makeup">Full price list <span aria-hidden="true">↗︎</span></button>
+          </article>
         </div>
-
       </div>
       <div class="swiper-pagination"></div>
     </div>
@@ -878,6 +1095,15 @@
 </a>
   
 </div>
+
+<dialog id="priceDialog" aria-labelledby="priceHeading">
+  <button class="price-close" aria-label="Close price list" autofocus>×</button>
+  <div id="priceDetails"></div>
+  <div class="price-actions">
+    <a id="originalMenu" target="_blank" rel="noopener">Original poster ↗︎</a>
+    <a href="#concierge" class="btn-gold">Book Now</a>
+  </div>
+</dialog>
 
 <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">

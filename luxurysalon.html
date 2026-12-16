@@ -160,7 +160,7 @@
 <header class="header" id="header">
   <div class="container header-inner">
     <a href="#home" class="brand">
-      <img src="images/previews/luxurysalonlogo.webp" alt="Luxury Salon &amp; Makeup Academy">
+      <img src="images/previews/luxurysalonlogo.webp" alt="">
       <div class="brand-title">
         LUXURY
         <small>SALON &amp; MAKEUP ACADEMY</small>
@@ -168,20 +168,18 @@
       </div>
     </a>
 
-    <ul class="nav-links" id="navLinks">
-     <li><a href="#atelier">About</a></li>
-<li><a href="#rituals">Services</a></li>
-<li><a href="#lookbook">Gallery</a></li>
-<li><a href="#academy">Academy</a></li>
-<li><a href="#concierge">Contact</a></li>
-<li><a href="#pricing">Pricing</a></li>
-    </ul>
-
-    <a href="#concierge" class="header-cta">Book Now</a>
-
+    <a href="#concierge" class="header-cta">Book<span> Now</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
-      <span></span><span></span><span></span>
+      <span></span><span></span>
     </button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#atelier">About</a>
+      <a href="#rituals">Services</a>
+      <a href="#lookbook">Gallery</a>
+      <a href="#academy">Academy</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#concierge">Contact</a>
+    </nav>
   </div>
 </header>
 
@@ -190,76 +188,56 @@
   <div class="swiper heroSwiper">
     <div class="swiper-wrapper">
 
-      <!-- SLIDE 1: MAIN BANNER (luxurysalonfront) -->
       <div class="swiper-slide hero-slide">
         <div class="hero-slide-bg">
-          <img fetchpriority="high" src="images/previews/luxurysalonfront.webp" alt="Luxury Salon Flagship">
+          <img fetchpriority="high" src="images/previews/luxurysalonfront.webp" alt="Luxury Salon in Sector 4, Bokaro">
         </div>
         <div class="hero-slide-vignette"></div>
         <div class="container">
           <div class="hero-slide-content">
-            <span class="kicker">Sector 4 • Bokaro Steel City</span>
-            <h1 class="hero-heading">Haute <em>Beauty</em> &amp; Bridal Couture.</h1>
-            <p class="hero-sub">Where Indian hair architecture, luminous bridal artistry, and certified academy mastery converge.</p>
-            <div class="hero-btns">
-              <a href="#concierge" class="btn-gold">Reserve Appointment</a>
-              <a href="#pricing" class="btn-glass">View Pricing</a>
-            </div>
+            <span class="kicker">Sector 4, Bokaro</span>
+            <h1 class="hero-heading">Luxury <em>Salon</em></h1>
+            <a class="hero-link" href="#rituals">Our services <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
-
-      <!-- SLIDE 2: BRIDAL ARTISTRY (luxurysalon1) -->
-      <div class="swiper-slide hero-slide">
+      <div class="swiper-slide hero-slide portrait">
         <div class="hero-slide-bg">
-          <img fetchpriority="low" src="images/previews/luxurysalon27.webp" alt="Bridal Artistry">
+          <img fetchpriority="low" src="images/previews/luxurysalonnew10.webp" alt="Bridal makeup in burgundy and gold">
         </div>
         <div class="hero-slide-vignette"></div>
         <div class="container">
           <div class="hero-slide-content">
-            <span class="kicker">Bridal Atelier</span>
-            <h1 class="hero-heading">Timeless <em>Bridal</em> Transformations.</h1>
-            <p class="hero-sub">Bespoke HD &amp; Airbrush bridal looks crafted with luxury global formulations for your milestone day.</p>
-            <div class="hero-btns">
-              <a href="#concierge" class="btn-gold">Book Bridal Trial</a>
-              <a href="#lookbook" class="btn-glass">Explore Lookbook</a>
-            </div>
+            <span class="kicker">Sector 4, Bokaro</span>
+            <h2 class="hero-heading">Bridal <em>Makeup</em></h2>
+            <a class="hero-link" href="#lookbook">View gallery <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
-
-      <!-- SLIDE 3: HAIR & SKIN COUTURE (luxurysalon2) -->
-      <div class="swiper-slide hero-slide">
+      <div class="swiper-slide hero-slide portrait">
         <div class="hero-slide-bg">
-          <img fetchpriority="low" src="images/previews/luxurysalonfront2.webp" alt="Hair Couture & Spa">
+          <img fetchpriority="low" src="images/previews/luxurysalon5.webp" alt="Honey blonde waves">
         </div>
         <div class="hero-slide-vignette"></div>
         <div class="container">
           <div class="hero-slide-content">
-            <span class="kicker">Hair &amp; Skin Sanctuary</span>
-            <h1 class="hero-heading">Precision <em>Hair</em> &amp; Clinical Radiance.</h1>
-            <p class="hero-sub">Signature balayage, keratin reconstruction, and restorative hydra-facial therapies.</p>
-            <div class="hero-btns">
-              <a href="#rituals" class="btn-gold">Explore Services</a>
-              <a href="#pricing" class="btn-glass">Rate Cards</a>
-            </div>
+            <span class="kicker">Sector 4, Bokaro</span>
+            <h2 class="hero-heading">Hair <em>Styling</em></h2>
+            <a class="hero-link" href="#pricing">View pricing <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
-
-      
-
     </div>
 
     <!-- SLIDER BOTTOM CONTROLS & PROGRESS -->
     <div class="hero-controls">
       <div class="container hero-controls-inner">
         <div class="slide-counter">
-          <span id="slideCurrent"></span>
+          <span id="slideCurrent">01</span>
           <div class="slide-progress-track">
             <div class="slide-progress-bar" id="slideProgress"></div>
           </div>
-          <span></span>
+          <span>03</span>
         </div>
 
         <div class="hero-nav-arrows">

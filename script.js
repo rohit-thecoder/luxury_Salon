@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.classList.add('active');
       ritualPreviewImg.style.opacity = '0.35';
       setTimeout(() => {
-        ritualPreviewImg.src = `images/previews/${item.dataset.img}.webp`;
+        ritualPreviewImg.src = item.dataset.img;
         ritualPreviewTitle.textContent = item.dataset.label;
         ritualPreviewImg.style.opacity = '1';
       }, 160);
@@ -99,25 +99,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const next = document.getElementById('photoNext');
   let current = -1;
 
-  function preview(img, full, title) {
+  function openViewer(img, title) {
     prev.hidden = next.hidden = current === -1;
     photo.src = img.src;
     photo.alt = img.alt;
     caption.textContent = title;
     if (!viewer.open) viewer.showModal();
-    // Keep the preview visible until the selected original is ready.
-    const original = new Image();
-    original.onload = () => {
-      if (viewer.open && photo.src === img.src) photo.src = original.src;
-    };
-    original.src = full;
   }
 
   function showPhoto(index) {
     current = (index + collection.length) % collection.length;
     const tile = collection[current];
     const img = tile.querySelector('img');
-    preview(img, tile.href, `${current + 1} / ${collection.length} · ${img.alt}`);
+    openViewer(img, `${current + 1} / ${collection.length} · ${img.alt}`);
   }
 
   tiles.forEach(tile => tile.addEventListener('click', event => {
@@ -136,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.addEventListener('click', () => {
       current = -1;
       const img = card.querySelector('img');
-      preview(img, img.dataset.full, card.querySelector('h4')?.textContent || img.alt);
+      openViewer(img, card.querySelector('h4')?.textContent || img.alt);
     });
   });
   document.getElementById('lightboxClose').onclick = () => viewer.close();

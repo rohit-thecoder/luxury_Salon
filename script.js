@@ -132,45 +132,36 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.key === 'ArrowLeft') showPhoto(current - 1);
     if (event.key === 'ArrowRight') showPhoto(current + 1);
   });
+  document.querySelectorAll('.rate-card').forEach(card => {
+    card.addEventListener('click', () => {
+      current = -1;
+      const img = card.querySelector('img');
+      preview(img, img.dataset.full, card.querySelector('h4')?.textContent || img.alt);
+    });
+  });
   document.getElementById('lightboxClose').onclick = () => viewer.close();
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
   });
 
-  // The full menu and card preview share a single set of prices.
-  const priceDialog = document.getElementById('priceDialog');
-  const priceDetails = document.getElementById('priceDetails');
-  const cards = [...document.querySelectorAll('.rate-card')];
-  const jump = document.getElementById('priceJump');
-
-  function openPrice(card) {
-    const content = card.firstElementChild.cloneNode(true);
-    content.querySelector('h3').id = 'priceHeading';
-    priceDetails.replaceChildren(content);
-    document.getElementById('originalMenu').href = card.dataset.original;
-    priceDialog.showModal();
-    priceDetails.scrollTop = 0;
+  /* ---------------- PRICING LEFT-RIGHT SLIDER ---------------- */
+  if (window.Swiper) new Swiper('.pricingSwiper', {
+  slidesPerView: 1.15,
+  spaceBetween: 24,
+  grabCursor: true,
+  navigation: {
+    nextEl: '#priceNext',
+    prevEl: '#pricePrev'
+  },
+  pagination: {
+    el: '.pricingSwiper .swiper-pagination',
+    clickable: true
+  },
+  breakpoints: {
+    640: { slidesPerView: 2, spaceBetween: 24 },
+    1024: { slidesPerView: 3, spaceBetween: 28 }
   }
-  cards.forEach(card => card.addEventListener('click', () => openPrice(card)));
-  priceDialog.querySelector('.price-close').onclick = () => priceDialog.close();
-  priceDialog.querySelector('.btn-gold').onclick = () => priceDialog.close();
-  priceDialog.addEventListener('click', event => {
-    if (event.target === priceDialog) priceDialog.close();
-  });
-  const pricing = window.Swiper && new Swiper('.pricingSwiper', {
-    slidesPerView: 1,
-    spaceBetween: 22,
-    grabCursor: true,
-    navigation: { nextEl: '#priceNext', prevEl: '#pricePrev' },
-    pagination: { el: '.pricingSwiper .swiper-pagination', clickable: true },
-    breakpoints: { 700: { slidesPerView: 2 }, 1080: { slidesPerView: 3 } }
-  });
-  jump.addEventListener('change', () => {
-    const index = Number(jump.value);
-    pricing?.slideTo?.(index);
-    if (index) openPrice(cards[index]);
-    jump.value = '';
-  });
+});
 
   const header = document.getElementById('header');
   const menuToggle = document.getElementById('menuToggle');

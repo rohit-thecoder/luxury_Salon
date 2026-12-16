@@ -40,22 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* =======================================================================
-     4. INTERACTIVE SIGNATURE RITUALS PREVIEW SWITCHER
-     ======================================================================= */
-  const ritualPreviewImg = document.getElementById('ritualPreviewImg');
-  const ritualPreviewTitle = document.getElementById('ritualPreviewTitle');
-
-  document.querySelectorAll('.ritual-item').forEach(item => {
-    item.addEventListener('mouseenter', () => {
-      document.querySelectorAll('.ritual-item').forEach(r => r.classList.remove('active'));
-      item.classList.add('active');
-      ritualPreviewImg.style.opacity = '0.35';
-      setTimeout(() => {
-        ritualPreviewImg.src = `images/previews/${item.dataset.img}.webp`;
-        ritualPreviewTitle.textContent = item.dataset.label;
-        ritualPreviewImg.style.opacity = '1';
-      }, 160);
+  const serviceField = document.querySelector('#bookingForm select[name="service"]');
+  document.querySelectorAll('#rituals [data-service]').forEach(link => {
+    link.addEventListener('click', () => {
+      serviceField.value = link.dataset.service;
     });
   });
 
